@@ -1,0 +1,10 @@
+# CUDA 13.0 destekli PyTorch kurulumu (CPU için --extra-index-url satırını kaldırıp torch/torchvision sürümlerini +cu130 olmadan kurun)
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+numpy
+scipy
+scikit-learn
+matplotlib
+Pillow
+pytest
