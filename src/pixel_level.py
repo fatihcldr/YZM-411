@@ -90,10 +90,10 @@ def split_paths(
     shuffled = list(good_paths)
     random.Random(seed).shuffle(shuffled)
 
-    # 2) %80 bellek, %20 geliştirme olarak ayır
+    # 2) %80 bellek, %20 geliştirme olarak ayır (src/data.py ile birebir aynı sıralama)
     n_memory = int(memory_ratio * len(shuffled))
-    memory_paths = shuffled[:n_memory]
-    dev_paths = shuffled[n_memory:]
+    memory_paths = sorted(shuffled[:n_memory], key=lambda p: p.name)
+    dev_paths = sorted(shuffled[n_memory:], key=lambda p: p.name)
 
     # 3) Kontrol (test) yollarını sıralı tut
     test_paths = _list_images_sorted(test_dir)
@@ -115,9 +115,12 @@ def load_splits(
         split_fn = getattr(data_mod, "split", None)
         if callable(split_fn):
             try:
-                mem, dev, test = split_fn(data_root)
+                mem, dev, test = split_fn(data_root, seed=seed, ratio=memory_ratio)
             except TypeError:
-                mem, dev, test = split_fn()
+                try:
+                    mem, dev, test = split_fn(data_root)
+                except TypeError:
+                    mem, dev, test = split_fn()
             return [Path(p) for p in mem], [Path(p) for p in dev], [Path(p) for p in test]
 
     return split_paths(data_root=data_root, seed=seed, memory_ratio=memory_ratio)

@@ -133,18 +133,34 @@ python -m venv .venv
 
 ### 3. Kodları ve Deneyleri Çalıştırma
 
-`results/` ve `results/figures/` klasörleri mevcut değilse otomatik olarak oluşturulur:
+`results/` ve `results/figures/` klasörleri mevcut değilse otomatik olarak oluşturulur. Tüm komutlar proje kökünden çalıştırılır:
 
 ```powershell
-# Piksel düzeyi anomali tespiti (results/maps.npy, map_paths.csv, pixel_threshold.txt ve örnek görselleri üretir)
-.venv\Scripts\python.exe -m src.pixel_level
+# 0) Veri ayrımını doğrula (bellek=312, gelistirme=79, kontrol=110)
+.venv\Scripts\python.exe -m src.data
 
+# 1) Görüntü düzeyi anomali tespiti (results/scores.csv, image_threshold.txt, image_metrics.csv)
+.venv\Scripts\python.exe -m src.image_level
+
+# 2) Piksel düzeyi anomali tespiti (results/maps.npy, map_paths.csv, pixel_threshold.txt ve örnek görseller)
+.venv\Scripts\python.exe -m src.pixel_level
 # CPU modunda çalıştırmak için:
 .venv\Scripts\python.exe -m src.pixel_level --cpu
 
-# D2 katman karşılaştırma deneyi (results/d2_layers.csv ve results/figures/d2_layers.png üretir)
+# 3) Değerlendirme: IoU, Dice, piksel AUROC, tür bazında recall ve kaçan örnekler
+.venv\Scripts\python.exe -m src.evaluate
+
+# Deney D2: ResNet-18 katman seçimi (results/d2_layers.csv ve results/figures/d2_layers.png)
 .venv\Scripts\python.exe -m experiments.d2_layers
+
+# Deney D3: k-NN komşu sayısı k=1,5,20 (results/d3_knn.csv)
+.venv\Scripts\python.exe -m experiments.d3_knn
+
+# Deney D4: Yama belleği boyutu %10/%50/%100 (results/d4_memory.csv ve results/figures/d4_memory.png)
+.venv\Scripts\python.exe -m experiments.d4_memory
 ```
+
+> **Not:** Proje detayları, deney ön tahminleri ve sonuç tabloları için ayrıca `README_proje.md` dosyasına bakabilirsiniz.
 
 ### 4. Testleri Çalıştırma
 
