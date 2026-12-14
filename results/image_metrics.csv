@@ -1,0 +1,2 @@
+auroc,recall,false_alarm,n_defect,n_good,threshold,k,percentile,n_bellek,n_gelistirme,dev_false_alarm
+0.9589285714285715,0.7714285714285715,0.025,70,40,10.4287748336792,1,99.0,312,79,0.012658227848101266
