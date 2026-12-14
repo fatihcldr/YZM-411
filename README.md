@@ -1,17 +1,38 @@
-# YZM 411 — Üretimde Kusur Kontrolü: Yalnız Normal Örneklerle
+# YZM 411 — Üretimde Kusur Kontrolü: Yalnız Normal Örneklerle (Grup 8)
 
 MVTec AD (`hazelnut`) veri seti üzerinde yalnızca normal (kusursuz) örnekler kullanarak görüntü ve piksel düzeyinde anomali/kusur tespiti projesi.
+
+---
+
+## Teslim Dosyaları Dizini
+
+| Teslim Öğesi | Dosya |
+|---|---|
+| **Çalışan Ana Defter (tüm çıktılar ve grafikler gömülü)** | [`proje_defteri.ipynb`](proje_defteri.ipynb) |
+| **Birleşik Sonuç Tablosu (Ortak Kural 7)** | [`SONUC_TABLOSU.md`](SONUC_TABLOSU.md) |
+| **Ön Tahminler (Ortak Kural 2 — ayrı commit)** | [`TAHMINLER.md`](TAHMINLER.md) |
+| **Veri Kaynağı, Lisanslar ve Görüntü Kimlik Listesi (Ortak Kural 5)** | [`VERI_VE_LISANS.md`](VERI_VE_LISANS.md) & [`results/split_manifest.csv`](results/split_manifest.csv) |
+| **Ortak Çalışma Kayıtları (Ortak Kural 3)** | [`results/full_run_log.csv`](results/full_run_log.csv) |
+| **Bireysel Üye Notları (yarım sayfa)** | [`bireysel_notlar/mustafa.md`](bireysel_notlar/mustafa.md), [`bireysel_notlar/fatih.md`](bireysel_notlar/fatih.md), [`bireysel_notlar/gokce.md`](bireysel_notlar/gokce.md) |
+| **Yapay Zekâ Kullanım Beyanı** | [`YAPAY_ZEKA_BEYANI.md`](YAPAY_ZEKA_BEYANI.md) |
+| **1. Kişi Proje Detay Notları** | [`README_proje.md`](README_proje.md) |
 
 ---
 
 ## Proje Klasör Yapısı
 
 ```text
-├── src/            # Ana kaynak kodlar (veri yükleme, görüntü/piksel düzeyi tespit, değerlendirme)
-├── experiments/    # Deney betikleri
-├── results/        # Küçük çıktılar (CSV tabloları, eşik değerleri, results/figures/*.png)
-├── tests/          # Birim ve entegrasyon testleri
-├── data/           # MVTec AD hazelnut veri seti (Git'e eklenmez, .gitignore'dadır)
+├── proje_defteri.ipynb  # Çalıştırılmış ana Jupyter defteri (tüm adımlar, deneyler, hata analizi)
+├── SONUC_TABLOSU.md     # Birleşik 7 sütunlu sonuç tablosu ve hata incelemesi
+├── TAHMINLER.md         # Deneyler öncesi ikişer cümlelik tahminler
+├── VERI_VE_LISANS.md    # Veri indirme adımı, lisanslar ve kaynaklar
+├── YAPAY_ZEKA_BEYANI.md # Yapay zekâ kullanım beyanı
+├── bireysel_notlar/     # Her üyenin yarım sayfalık bireysel notu
+├── src/                 # Ana kaynak kodlar (data.py, image_level.py, pixel_level.py, evaluate.py)
+├── experiments/         # Tek değişkenli deney betikleri (d2_layers.py, d3_knn.py, d4_memory.py)
+├── results/             # CSV tabloları, split_manifest.csv, full_run_log.csv, figures/*.png
+├── tests/               # Birim ve entegrasyon testleri (22 test)
+├── data/                # MVTec AD hazelnut veri seti (Git'e eklenmez, .gitignore'dadır)
 ├── requirements.txt
 └── .gitignore
 ```
