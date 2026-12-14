@@ -109,15 +109,47 @@ git push origin main
 
 ---
 
-## Ortam Kurulumu (Özet)
+## Ortam Kurulumu ve Çalıştırma
+
+### 1. Veri Seti Konumu
+
+MVTec AD `hazelnut` veri setini proje kökünde `data/hazelnut/` klasörüne yerleştirin:
+
+```text
+data/hazelnut/
+├── train/good/
+├── test/
+└── ground_truth/
+```
+
+### 2. Sanal Ortam ve Bağımlılıklar
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Testleri çalıştırmak için:
+> **CPU-only ortam için:** `requirements.txt` içindeki `--extra-index-url` satırını ve `+cu130` ekini kaldırarak kurulum yapabilirsiniz. Kodlar GPU bulunmazsa otomatik olarak CPU üzerinde çalışır.
+
+### 3. Kodları ve Deneyleri Çalıştırma
+
+`results/` ve `results/figures/` klasörleri mevcut değilse otomatik olarak oluşturulur:
+
+```powershell
+# Piksel düzeyi anomali tespiti (results/maps.npy, map_paths.csv, pixel_threshold.txt ve örnek görselleri üretir)
+.venv\Scripts\python.exe -m src.pixel_level
+
+# CPU modunda çalıştırmak için:
+.venv\Scripts\python.exe -m src.pixel_level --cpu
+
+# D2 katman karşılaştırma deneyi (results/d2_layers.csv ve results/figures/d2_layers.png üretir)
+.venv\Scripts\python.exe -m experiments.d2_layers
+```
+
+### 4. Testleri Çalıştırma
 
 ```powershell
 .venv\Scripts\python.exe -m pytest tests/ -v
 ```
+
+*(Testler gerçek `results/` klasörünü değiştirmez; geçici dizinler üzerinde doğrulama yapar.)*

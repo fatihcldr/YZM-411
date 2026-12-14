@@ -1,0 +1,5 @@
+layer_config,layers,grid_size,channels,memory_patches,n_defective_images,pixel_auroc,elapsed_sec
+layer1,layer1,56x56,64,978432,70,0.982625,48.86
+layer2,layer2,28x28,128,244608,70,0.979735,19.2
+layer3,layer3,14x14,256,61152,70,0.974435,16.18
+layer2+layer3,layer2+layer3,28x28,384,244608,70,0.981889,19.82
