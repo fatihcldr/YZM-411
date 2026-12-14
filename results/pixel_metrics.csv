@@ -1,0 +1,2 @@
+pixel_auroc,iou,dice,area_diff_median,pixel_threshold,image_recall,false_alarm,n_defect
+0.9818886782483356,0.3242509875993983,0.4659153140213296,1835.0,3.358782,0.7714285714285715,0.025,70
