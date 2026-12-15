@@ -1,6 +1,6 @@
-# Ön Tahminler (Ortak Kural 2)
+# Ön Tahminler
 
-Bu dosya, temel sistem adımları, her üyenin tek değişkenli **D** deneyi (D2, D3, D4) ve hata incelemesi sonraki kontrolü için **çalıştırmadan önce** yazılan iki cümlelik tahminleri içerir.
+Bu dosya, temel sistem adımları, tek değişkenli **D** deneyleri (D2, D3, D4) ve hata incelemesi sonraki kontrolü için **çalıştırmadan önce** yazılan iki cümlelik tahminleri içerir.
 
 ---
 
@@ -22,7 +22,7 @@ Bu dosya, temel sistem adımları, her üyenin tek değişkenli **D** deneyi (D2
 ### Deney D2 — Katman Seçimi (`layer1`, `layer2`, `layer3`, referans `layer2+layer3`) — Fatih
 > Yalnızca erken (`layer1`) veya yalnızca derin (`layer3`) katman kullanmak yerine orta ve derin yama özelliklerini birleştiren `layer2+layer3`, doku ve anlamsal bilgiyi birlikte taşıdığı için `layer2` ve `layer3` tekil ayarlarından daha yüksek piksel AUROC verecektir. `layer3`'ün 14×14 kaba ızgarası küçük kusurların sınırlarını bulanıklaştıracağı için en düşük piksel AUROC `layer3`'te, yüksek uzamsal çözünürlüğe (56×56) sahip `layer1`'de ise ince yüzey kusurlarında beklenenden güçlü fakat daha yüksek hesaplama maliyetli bir sonuç gözlenecektir.
 
-### Deney D3 — Komşu Sayısı (`k = 1, 5, 20`) — Mustafa *(orijinal `README_proje.md` tahmini)*
+### Deney D3 — Komşu Sayısı (`k = 1, 5, 20`) — Mustafa
 > `k=1` ile `k=5` arasında görüntü AUROC farkı küçük kalacak (≤ 0,01). `k=20`'de uzak normal komşular ortalamaya girdiği için AUROC biraz düşecek; en iyi sonucu `k=1` ya da `k=5` verecektir.
 
 ### Deney D4 — Bellek Boyutu (`%10, %50, %100`) — Gökçe
@@ -30,7 +30,7 @@ Bu dosya, temel sistem adımları, her üyenin tek değişkenli **D** deneyi (D2
 
 ---
 
-## Hata İncelemesi — Sonraki Kontrol (Ortak Kural 6)
+## Hata İncelemesi — Sonraki Kontrol
 
 ### Yama Haritası Maksimumu ile Görüntü Skoru (`max(pixel_map)`, eşik geliştirme %99)
 > Görüntü düzeyinde kaçan `print/003.png` ve `print/013.png` örnekleri piksel ısı haritasında belirgin tepe değerleri ürettiği için, görüntü skorunu 512-d global ortalama yerine piksel anomali haritasının maksimumundan (`max(map)`) almak her iki kaçan `print` örneğini yakalayacak ve `print` recall'ı ile genel görüntü AUROC/recall'ını belirgin biçimde artıracaktır. Eşik yine yalnızca geliştirme kümesindeki normallerin 99. yüzdeliğinden sabitlendiği için kontrol yanlış alarm oranı düşük (%5'in altında) kalmaya devam edecektir.
